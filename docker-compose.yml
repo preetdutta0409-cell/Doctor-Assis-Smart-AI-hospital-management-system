@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: doctor-assis-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    env_file:
+      - ./backend/.env
+    volumes:
+      # Mount for development (optional - comment out for production)
+      - ./backend:/app
+      - /app/node_modules
+    restart: unless-stopped
+    networks:
+      - doctor-assis-network
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: doctor-assis-frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    restart: unless-stopped
+    networks:
+      - doctor-assis-network
+
+networks:
+  doctor-assis-network:
+    driver: bridge
+
+volumes:
+  backend_node_modules:
