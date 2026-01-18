@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create axios instance with base configuration
 const api = axios.create({
-    baseURL: '/api',
+    baseURL: 'https://doctor-assis-backend-829040836836.us-central1.run.app/api',
     headers: {
         'Content-Type': 'application/json'
     }

@@ -30,13 +30,18 @@ gcloud --version
 gcloud auth login
 
 # Set your project (replace with your project ID)
-gcloud config set project doctor-assisv2
+gcloud config set project doctorassisv3
 
 # Enable required APIs
 gcloud services enable run.googleapis.com
 gcloud services enable containerregistry.googleapis.com
 gcloud services enable cloudbuild.googleapis.com
 ```
+
+---
+
+> [!NOTE]
+> **Dockerfiles Created**: Production-ready Dockerfiles have been created in both `backend/` and `frontend/` directories. These are required for Cloud Run deployment.
 
 ---
 
@@ -57,11 +62,11 @@ The Firestore credentials are already in your service account JSON file, so you 
 
 ```bash
 # Build the container image
-gcloud builds submit --tag gcr.io/doctor-assisv2/backend
+gcloud builds submit --tag gcr.io/doctorassisv3/backend
 
 # Deploy to Cloud Run
 gcloud run deploy doctor-assis-backend \
-  --image gcr.io/doctor-assisv2/backend \
+  --image gcr.io/doctorassisv3/backend \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
@@ -97,11 +102,11 @@ const api = axios.create({
 cd ../frontend
 
 # Build the container image
-gcloud builds submit --tag gcr.io/doctor-assisv2/frontend
+gcloud builds submit --tag gcr.io/doctorassisv3/frontend
 
 # Deploy to Cloud Run
 gcloud run deploy doctor-assis-frontend \
-  --image gcr.io/doctor-assisv2/frontend \
+  --image gcr.io/doctorassisv3/frontend \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
@@ -131,9 +136,9 @@ app.use(cors({
 Then redeploy backend:
 ```bash
 cd ../backend
-gcloud builds submit --tag gcr.io/doctor-assisv2/backend
+gcloud builds submit --tag gcr.io/doctorassisv3/backend
 gcloud run deploy doctor-assis-backend \
-  --image gcr.io/doctor-assisv2/backend \
+  --image gcr.io/doctorassisv3/backend \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
@@ -156,7 +161,7 @@ gcloud run deploy doctor-assis-backend \
 
 ### Update Firestore Security Rules
 
-Go to: https://console.firebase.google.com/project/doctor-assisv2/firestore/rules
+Go to: https://console.firebase.google.com/project/doctorassisv3/firestore/rules
 
 Change from test mode to production rules:
 ```javascript
@@ -209,15 +214,15 @@ Whenever you make changes:
 **Backend:**
 ```bash
 cd backend
-gcloud builds submit --tag gcr.io/doctor-assisv2/backend
-gcloud run deploy doctor-assis-backend --image gcr.io/doctor-assisv2/backend
+gcloud builds submit --tag gcr.io/doctorassisv3/backend
+gcloud run deploy doctor-assis-backend --image gcr.io/doctorassisv3/backend
 ```
 
 **Frontend:**
 ```bash
 cd frontend
-gcloud builds submit --tag gcr.io/doctor-assisv2/frontend
-gcloud run deploy doctor-assis-frontend --image gcr.io/doctor-assisv2/frontend
+gcloud builds submit --tag gcr.io/doctorassisv3/frontend
+gcloud run deploy doctor-assis-frontend --image gcr.io/doctorassisv3/frontend
 ```
 
 ---
